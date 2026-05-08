@@ -1,0 +1,212 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(145deg, #0b2b3b 0%, #1a4a5f 100%);
+  font-family:
+    "Segoe UI",
+    "Poppins",
+    system-ui,
+    -apple-system,
+    "Inter",
+    sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+/* ----- ГЛАВНАЯ КАРТОЧКА (GLASSMORPHISM) ----- */
+.container {
+  max-width: 750px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  border-radius: 3rem;
+  box-shadow:
+    0 25px 45px rgba(0, 0, 0, 0.3),
+    inset 0 1px 2px rgba(255, 255, 255, 0.1);
+  padding: 2rem 2rem 2.5rem;
+  transition: all 0.2s ease;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* ЗАГОЛОВОК */
+h1 {
+  text-align: center;
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #f9f3d9, #ffe6b0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.1);
+  margin-bottom: 1rem;
+}
+
+/* СТАТУС ИГРЫ (очки / ход) */
+.game-status {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  padding: 0.6rem 1.2rem;
+  border-radius: 60px;
+  display: inline-block;
+  margin: 0 auto 1.5rem;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #ffe8c5;
+  border: 1px solid rgba(255, 215, 130, 0.5);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  width: auto;
+}
+
+/* БЛОК ФЛАГА (АКЦЕНТ) */
+.flag {
+  background: #06212b;
+  border-radius: 2.5rem;
+  padding: 1.2rem;
+  height: 400px;
+  max-height: 400px;
+  min-height: 400px;
+  box-shadow:
+    0 20px 30px -10px rgba(0, 0, 0, 0.5),
+    inset 0 1px 1px rgba(255, 255, 240, 0.1);
+  margin-bottom: 1.5rem;
+  transition: transform 0.2s;
+}
+
+.flag__img {
+  display: block;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 1.8rem;
+  background: #01161e;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 215, 130, 0.3),
+    0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* СООБЩЕНИЕ (ПРАВИЛЬНО / НЕПРАВИЛЬНО) */
+.current-or-not {
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin: 1rem 0 1.5rem;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.6rem;
+  background: #fff;
+  border-radius: 60px;
+  backdrop-filter: blur(6px);
+  letter-spacing: 1px;
+}
+
+/* СЕТКА ВАРИАНТОВ */
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+/* КНОПКИ ОТВЕТОВ — НЕОНОВЫЙ СТИЛЬ */
+.options__item {
+  background: rgba(10, 25, 35, 0.85);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 215, 130, 0.5);
+  padding: 1rem 0.8rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #fff2df;
+  border-radius: 3rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-family: inherit;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+}
+
+@media (hover: hover) {
+  .options__item:hover:not(:disabled) {
+    background: #ffd966;
+    color: #0a2f3a;
+    border-color: #ffc107;
+    transform: scale(0.97);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+  }
+}
+
+.options__item:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+/* ОТКЛЮЧЁННЫЕ КНОПКИ */
+.options__item:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: grayscale(0.1);
+  transform: none;
+}
+
+/* АДАПТИВ */
+@media (max-width: 550px) {
+  .container {
+    padding: 0.5rem;
+  }
+
+  .flag {
+    height: 200px;
+    max-height: 200px;
+    padding: 15px 10px;
+    min-height: 200px;
+  }
+  h1 {
+    font-size: 1.8rem;
+  }
+  .options {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+  .options__item {
+    padding: 0.8rem;
+    font-size: 1rem;
+  }
+  .current-or-not {
+    font-size: 16px;
+  }
+}
+
+/* АНИМАЦИЯ ПОЯВЛЕНИЯ */
+.flag,
+.options__item,
+.current-or-not {
+  animation: fadeSlideUp 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* стиль для game over (статус) */
+.game-status span {
+  font-weight: 800;
+  color: #ffd966;
+  margin: 0 4px;
+}
