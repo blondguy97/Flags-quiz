@@ -20,13 +20,15 @@ body {
   padding: 2rem 1rem;
 }
 
+
+
 /* ----- ГЛАВНАЯ КАРТОЧКА (GLASSMORPHISM) ----- */
 .container {
   max-width: 750px;
   width: 100%;
   background: rgba(255, 255, 255, 0.12);
   backdrop-filter: blur(12px);
-  border-radius: 3rem;
+  border-radius: 1rem;
   box-shadow:
     0 25px 45px rgba(0, 0, 0, 0.3),
     inset 0 1px 2px rgba(255, 255, 255, 0.1);
@@ -209,4 +211,96 @@ h1 {
   font-weight: 800;
   color: #ffd966;
   margin: 0 4px;
+}
+
+
+/* Блок выбора уровня сложности */
+.begin {
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(12px);
+    border-radius: 2rem;
+    padding: 2rem 1.8rem;
+    text-align: center;
+    margin: 1.5rem 0;
+    border: 1px solid rgba(255, 215, 130, 0.5);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.begin h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 1.8rem;
+    background: linear-gradient(135deg, #FFE6B0, #FFB347);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -0.3px;
+}
+
+.begin__list {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.begin__list button {
+    background: rgba(10, 25, 35, 0.85);
+    border: 1px solid rgba(255, 215, 130, 0.6);
+    padding: 0.85rem 2rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #FFF2DF;
+    border-radius: 3rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    min-width: 140px;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.3);
+}
+
+.begin__list button:hover {
+    background: #FFD966;
+    color: #0A2F3A;
+    border-color: #FFC107;
+    transform: scale(1.02);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.begin__list button:active {
+    transform: scale(0.98);
+}
+
+/* Мобильная адаптация */
+@media (max-width: 550px) {
+    .begin {
+        padding: 1.5rem 1rem;
+        margin: 1rem 0;
+    }
+    .begin h1 {
+        font-size: 1.4rem;
+        margin-bottom: 1.2rem;
+    }
+    .begin__list {
+        gap: 0.8rem;
+    }
+    .begin__list button {
+        padding: 0.6rem 1.2rem;
+        font-size: 1rem;
+        min-width: 100px;
+    }
+}
+.game,
+.begin {
+  display: none;
+}
+
+.show {
+  display: block;
+}
+
+.hide {
+  display: none;
 }
