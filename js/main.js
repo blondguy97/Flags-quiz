@@ -35,8 +35,7 @@ function startGame(questions) {
     correctOrNot.textContent = "Правильно/Неправильно";
 
     gameStatus.textContent = `${currentQuestionIndex + 1}/${totalQuestions + 1}`;
-    console.log(`totalQuestions ${totalQuestions}`);
-    console.log(`currentQuestionIndex ${currentQuestionIndex}`);
+
     options.innerHTML = "";
     flagsPlace.src = questions[currentQuestionIndex].flagUrl;
 
