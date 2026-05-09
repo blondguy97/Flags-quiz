@@ -55,6 +55,11 @@ function startGame(questions) {
   function checkAnswer(text) {
     document.querySelectorAll(".options__item").forEach(function (btn) {
       btn.disabled = true;
+      btn.classList.add("wrong-answer");
+      if (btn.textContent === questions[currentQuestionIndex].correct) {
+        btn.classList.remove("wrong-answer");
+        btn.classList.add("right-answer");
+      }
     });
 
     if (text === questions[currentQuestionIndex].correct) {
@@ -74,13 +79,13 @@ function startGame(questions) {
         render();
       } else {
         flagsPlace.src = "../images/gameover.webp";
-        gameStatus.classList.add('hide');
+        gameStatus.classList.add("hide");
         correctOrNot.textContent = `Конец игры! Правильных ответов: ${score}`;
         document.querySelectorAll(".options__item").forEach(function (btn) {
           btn.disabled = true;
         });
 
-        options.classList.add('hide');
+        options.classList.add("hide");
       }
     }, 1000);
   }
